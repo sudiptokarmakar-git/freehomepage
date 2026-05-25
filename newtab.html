@@ -500,7 +500,9 @@
       </div>
 
       <form class="schedule-add-form" id="scheduleAddForm">
-        <input type="time" id="scheduleTimeInput" class="schedule-input" required />
+        <input type="time" id="scheduleStartTimeInput" class="schedule-input" required title="Start Time" />
+        <span style="display: flex; align-items: center; color: var(--text-muted); font-size: 14px;">to</span>
+        <input type="time" id="scheduleEndTimeInput" class="schedule-input" required title="End Time" />
         <input type="text" id="scheduleTaskInput" class="schedule-input" placeholder="What needs to be done?"
           style="flex-grow: 1;" autocomplete="off" required />
         <button type="submit">Add</button>
@@ -543,6 +545,50 @@
       <div class="modal-actions">
         <button class="btn-cancel" id="cancelLinkBtn">Cancel</button>
         <button class="btn-confirm" id="confirmLinkBtn">Create Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Editing Task -->
+  <div class="modal-overlay" id="editTaskModal">
+    <div class="modal-content">
+      <h2 class="modal-title">Edit Task</h2>
+      <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="time" id="editTaskStartTimeInput" class="modal-input" style="margin-bottom: 0;" required title="Start Time" />
+        <input type="time" id="editTaskEndTimeInput" class="modal-input" style="margin-bottom: 0;" required title="End Time" />
+      </div>
+      <input type="text" id="editTaskNameInput" class="modal-input" placeholder="Task description" autocomplete="off" />
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="btn-cancel" id="deleteTaskBtn" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Delete</button>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn-cancel" id="cancelEditTaskBtn">Cancel</button>
+          <button class="btn-confirm" id="confirmEditTaskBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Editing Link -->
+  <div class="modal-overlay" id="editLinkModal">
+    <div class="modal-content">
+      <h2 class="modal-title">Edit Link</h2>
+      <input type="text" id="editLinkNameInput" class="modal-input" placeholder="Title (e.g., GitHub)" autocomplete="off" />
+      <input type="text" id="editLinkUrlInput" class="modal-input" placeholder="URL (e.g., https://github.com)"
+        autocomplete="off" />
+
+      <div style="display: flex; align-items: center; margin-bottom: 25px; gap: 8px;">
+        <input type="checkbox" id="editLinkImportantInput"
+          style="cursor: pointer; width: 16px; height: 16px; accent-color: #eab308;" />
+        <label for="editLinkImportantInput" style="color: var(--text); font-size: 14px; cursor: pointer;">Mark as Important
+          (Highlight)</label>
+      </div>
+
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="btn-cancel" id="deleteLinkBtn" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Delete</button>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn-cancel" id="cancelEditLinkBtn">Cancel</button>
+          <button class="btn-confirm" id="confirmEditLinkBtn">Save</button>
+        </div>
       </div>
     </div>
   </div>
